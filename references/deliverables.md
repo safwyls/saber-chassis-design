@@ -1,0 +1,55 @@
+# Deliverables
+
+## Print files
+
+`sc_export.py` writes STL and STEP for each part, sorted by material, reads both back, compares them with the CAD solid, and makes a print list with sizes and weights. Export from the files the assembly links to.
+
+Add to the print list by hand: finish for each part, places under the printer's guideline with their thickness and height, and any etching shallower than 0.35. Suggest printing everything in cheap nylon first.
+
+## Assembly guide
+
+Write it only once the design has settled, and give it a revision number that matches the design. Update it whenever a part changes; a stale guide is worse than none.
+
+**Contents, in order**
+1. What it is: one labelled full-length picture, pommel to blade.
+2. Parts, bought components, hardware with exact sizes and counts, tools, supplies.
+3. Before you start: which stand-ins to measure, cleaning, test fits, tapping holes, inserts.
+4. Where glue is used, and nowhere else.
+5. Wiring plan: each wire, gauge, from, to, channel.
+6. Steps. One action each, with a picture of the parts as they are at that step and one line on how to tell it's right.
+7. Bench test, placed before anything covers the wiring.
+8. Fitting into the hilt, and taking it out.
+9. Later: changing the cell, crystal, card or a light, and what has to come off.
+10. What was checked in CAD and what wasn't.
+
+**A build order that worked:** inserts, frame magnets, panel magnets, battery contacts with leads, front motor sleeve and washer, motor, light ring, strips and filaments, USB and display and switches, speaker guard then speaker, blade wires, solder and fit the board, crystal in socket, rotor, cage, tubes and coils, nozzle and its LED, blade connector, crown, **bench test**, brass sides, control panel, cell, cell guard, board cover, into the hilt. Derive the real order from `insertion.py`, not from this list.
+
+**Bench test:** no short between the contacts, from each contact to every metal part, or from each speaker tab to metal. Power from a current-limited supply. Try every light, both switches, the display, sound, charging and card access. Run the motor for a minute and listen.
+
+**Making the PDF:** write HTML with print CSS, then headless Edge or Chrome with `--print-to-pdf`. Turn the pages into pictures with `pdf_pages.ps1` and look at every one: cropped labels, a step split from its picture, and pictures showing parts not yet fitted are the usual faults.
+
+## Still renders
+
+`blender_scene.py` takes the assembly as GLB. Start at 25 % size and 32 samples, read which bodies kept their CAD colour, fix the name patterns, then do the finals.
+
+What made it look real:
+- cast metal needs a little grain, softened edges and darker recesses, or all the relief detail vanishes
+- LEDs as emissive material, with bloom added afterwards, in a dim room
+- one warm key light, one cool rim light, dark floor
+- a long lens (110 mm), so that the chassis doesn't bulge
+
+Useful set: two full-length views, the hero volume, the control panel, the blade end, one lying down. Say which parts of a picture are invented, such as a display readout or a crystal's glow.
+
+## Animation
+
+Agree the content first: a spinning rotor and a full camera tour are very different jobs. Then:
+
+- Check the rotor clears through a full turn before animating it, and use the real motor speed.
+- Make everything loop in whole cycles: rotor turns, light pulses, display, camera.
+- Move the camera on one smooth curve through a few key views, and let the lights travel with it.
+- Drive an animated display from one sprite sheet and a moving texture offset. Swapping an image each frame made rendering crawl.
+- Only turn on motion blur for the parts that move. Keep render data between frames, denoise on the GPU, about 48 samples.
+- Render a dozen small frames across the whole path and look before the full run. Then render every eighth frame, then the gaps, so that a fault shows early.
+- Write each frame under a temporary name and rename it when complete, so a stopped run can be continued.
+- Read the finished video back: frame count, size, no jumps, and the join between last and first frame.
+- Keep a copy under 30 MB for viewing on a phone.
