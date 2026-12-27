@@ -50,6 +50,9 @@ Agree the content first: a spinning rotor and a full camera tour are very differ
 - Drive an animated display from one sprite sheet and a moving texture offset. Swapping an image each frame made rendering crawl.
 - Only turn on motion blur for the parts that move. Keep render data between frames, denoise on the GPU, about 48 samples.
 - Render a dozen small frames across the whole path and look before the full run. Then render every eighth frame, then the gaps, so that a fault shows early.
-- Write each frame under a temporary name and rename it when complete, so a stopped run can be continued.
+- Time one full-size frame and one tiny frame before the full run. If they take about the same time, the cost is loading the scene, not rendering. Merge the meshes inside each moving part (a circuit board can import as hundreds): in one build 604 meshes became 86 and frames went from about 6 seconds to 2.5, with the same picture.
+- Render as one animation, not one render call per frame. With overwrite off and placeholders on, a stopped run can be continued and two Blenders can share a folder. Delete empty placeholder files before continuing. If you do render frame by frame, write each under a temporary name and rename it when complete.
 - Read the finished video back: frame count, size, no jumps, and the join between last and first frame.
 - Keep a copy under 30 MB for viewing on a phone.
+
+**Exploded view and assembly video.** Put the timeline in one plain file (part, time, offset, tilt, plus camera and captions) that both the 3D script and the caption script read. Use the paths that passed `insertion.py` and `hinge.py`, and the guide's step numbers and wording, so the video can't show a fit that doesn't work. Spread the exploded parts in layers until the sled is clear, and label them from their projected positions. Black nylon needs a mid-grey backdrop. Add titles to the finished frames, not in 3D, so a wording fix doesn't need a new render. Say on screen if wires aren't shown.

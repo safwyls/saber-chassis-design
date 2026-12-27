@@ -16,8 +16,13 @@ The goal is a chassis that is both a working machine and a display piece: every 
 | `references/checks.md` | before the first check: the `chassis.json` format, each script, pass values, what the results mean |
 | `references/solidcraft.md` | before modelling in SolidCraft: build workflow, recipes, traps |
 | `references/deliverables.md` | for the assembly guide, print files, renders and animation |
+| `references/working-efficiently.md` | at the start of a new chassis, and when a phase ends |
 
-`assets/example-chassis.json` is a complete worked config. `assets/example-part.ts` is a small part that builds.
+`assets/example-chassis.json` is a complete worked config. `assets/example-part.ts` is a small part that builds. `assets/STATUS-template.md` is the handover note between sessions.
+
+**Continuing a chassis?** Look for `STATUS.md` in the project first, and open only the files it names.
+
+**Keep it lean.** Long conversations are what makes this work expensive, because every step re-reads all of it. Give each phase its own session, keep part sources and `STATUS.md` in the project folder, hold deliverables until the design is frozen, and print only the lines you need. Never save by skipping a check.
 
 **Only asked to check a finished chassis?** Skip to section 5, starting from "Checking someone's finished files" in `references/checks.md`. Read `fits-and-hardware.md` for the limits.
 

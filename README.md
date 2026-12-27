@@ -54,7 +54,8 @@ Once it's installed, start a new session, then ask for something like "design a 
 | [`references/checks.md`](references/checks.md) | How to set up the checks and read their results |
 | [`references/solidcraft.md`](references/solidcraft.md) | Building parts in SolidCraft, with known traps |
 | [`references/deliverables.md`](references/deliverables.md) | Print files, assembly guide, renders and animation |
-| [`assets/`](assets) | A complete example config and a small example part |
+| [`references/working-efficiently.md`](references/working-efficiently.md) | Keeping token use down over a long project |
+| [`assets/`](assets) | A complete example config, a small example part and a status note template |
 | [`scripts/`](scripts) | The tools below |
 
 ## Scripts
