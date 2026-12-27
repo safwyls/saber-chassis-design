@@ -8,7 +8,25 @@ It comes from one complete chassis build and several rounds of review by its mak
 
 ## Install
 
-The skill's files are at the top level of this repo, so clone it straight into your skills folder.
+With [Node.js](https://nodejs.org) and Git installed, run:
+
+```sh
+npx skills add safwyls/saber-chassis-design -g -a claude-code
+```
+
+That makes it available to Claude Code in every project. Leave out `-g` to add it to the current project only, or leave out `-a claude-code` to choose from the other agents the [skills installer](https://github.com/vercel-labs/skills) supports.
+
+To update or remove it later:
+
+```sh
+npx skills update saber-chassis-design -g
+npx skills remove saber-chassis-design -g
+```
+
+<details>
+<summary>Install with Git alone</summary>
+
+The skill's files are at the top level of this repo, so you can clone it straight into your skills folder.
 
 Windows (PowerShell):
 
@@ -22,7 +40,9 @@ macOS or Linux:
 git clone https://github.com/safwyls/saber-chassis-design.git ~/.claude/skills/saber-chassis-design
 ```
 
-That makes it available to Claude Code in every project. Start a new session, then ask for something like "design a chassis for this hilt" or "check whether this chassis fits". You can also call it by name with `/saber-chassis-design`.
+</details>
+
+Once it's installed, start a new session, then ask for something like "design a chassis for this hilt" or "check whether this chassis fits". You can also call it by name with `/saber-chassis-design`.
 
 ## What's inside
 
