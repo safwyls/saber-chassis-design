@@ -68,6 +68,8 @@ Model the real screw and check that hole, head and thread all match it. Mismatch
 
 "Every part holds without glue is an ideal." Use glue where avoiding it would weaken or spoil the design. For each component ask: what stops it moving in each of six directions, what happens when someone pushes on it, and how does it come out?
 
+Models for most of these are in the library behind `scripts/components.py`. Its sizes are the models' outer boxes, so they say what was drawn, not what arrived in the post: measure the real part before printing metal. Import STEP files, not STL: an STL doesn't say whether it's in millimetres, inches or metres.
+
 - **18650 cell.** Cradle wrapping past half way, open side toward a removable door. Keep brass away from the cell wrap, or line the brass.
 - **Keystone 1010-1 / 1016-1 contacts**, bottom tabs removed. Slide into a slot with side walls and catch in a window. Cut a channel behind each one, about 3.5 wide and 3 deep, for wire and solder, running into the wire route. Check the direction: the cell must slide over the bend and not snag on the free edge. The spring goes at the pommel end here; check polarity against the actual cell.
 - **Proffieboard.** Nylon lips and snap clips over the edges, end stops fore and aft. Leave the micro SD, button and solder pads reachable. Don't press brass on it.

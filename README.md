@@ -55,8 +55,19 @@ Once it's installed, start a new session, then ask for something like "design a 
 | [`references/solidcraft.md`](references/solidcraft.md) | Building parts in SolidCraft, with known traps |
 | [`references/deliverables.md`](references/deliverables.md) | Print files, assembly guide, renders and animation |
 | [`references/working-efficiently.md`](references/working-efficiently.md) | Keeping token use down over a long project |
-| [`assets/`](assets) | A complete example config, a small example part and a status note template |
+| [`assets/`](assets) | A complete example config, a small example part, a status note template and the component index |
 | [`scripts/`](scripts) | The tools below |
+
+## Component models
+
+Models of common parts (cells and contacts, blade connectors, soundboards, speakers, displays, switches, LEDs) live in a separate repo, [saber-chassis-components](https://github.com/safwyls/saber-chassis-components). The skill carries only an index of their sizes and fetches the ones a chassis needs:
+
+```sh
+python scripts/components.py list speaker
+python scripts/components.py get Aiyima KeepPower18650 --to components
+```
+
+It needs nothing but Python. To use a clone you already have, set `CHASSIS_COMPONENTS` to its folder.
 
 ## Scripts
 
