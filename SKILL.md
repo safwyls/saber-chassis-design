@@ -1,11 +1,13 @@
 ---
 name: saber-chassis-design
-description: Design, review, check and document high-end multi-material lightsaber electronics chassis (SLS nylon sled plus lost-wax brass, Proffieboard, crystal chamber, PiXL/neopixel, OLED, speaker, 18650) for any hilt. Use this skill whenever the user mentions a saber chassis, electronics sled, crystal chamber, master or grand master chassis, hilt internals, or fitting a Proffieboard, battery, speaker, motor or blade connector into a hilt, and for follow-up work on such a design - review notes on screenshots, wire room, fit or clearance checks, brass or nylon print limits, assembly guides, print files, renders or animations - even if they never say "chassis design". Includes tested scripts for hilt fit, walls, wire room, assembly order, rotor clearance, SolidCraft builds, print exports and Blender renders.
+description: Design, review, check and document high-end multi-material lightsaber electronics chassis (typically an SLS nylon sled with lost-wax brass) for any hilt and any set of components, whichever soundboard, cell, speaker, blade connector or in-hilt LED, switches, display and crystal chamber the build uses. Use this skill whenever the user mentions a saber chassis, electronics sled, crystal chamber, master or grand master chassis, hilt internals, or fitting a soundboard (Proffieboard, CFX, Golden Harvest or other), battery, speaker, motor or blade connector into a hilt, and for follow-up work on such a design - review notes on screenshots, wire room, fit or clearance checks, brass or nylon print limits, assembly guides, print files, renders or animations - even if they never say "chassis design". Includes tested scripts for hilt fit, walls, wire room, assembly order, rotor clearance, SolidCraft builds, print exports and Blender renders.
 ---
 
 # Saber chassis design
 
 The goal is a chassis that is both a working machine and a display piece: every part looks as if it does something, everything can be fitted by hand in a known order, and it slides into the real hilt. The lessons here come from one complete build (a 200 mm chassis in a 28 mm bore, 14 printed parts) and several rounds of review by its maker. Numbers from that build are examples; measure each new hilt.
+
+**Its components are examples too.** Design around the parts this user has or wants. The crystal chamber, motor, display and light strips in the examples are optional: leave out what isn't on the user's list, along with the steps and checks that go with it, and suggest an extra only as a suggestion.
 
 ## Read these when you reach them
 
@@ -33,21 +35,21 @@ Look at everything the user supplied (component models, past chassis, inspiratio
 Settle these, by measuring models where they exist and by asking only for what can't be measured:
 
 - **Hilt:** bore radius at every height, steps, which end the chassis goes in from, what comes off to let it in, what closes behind it, and everything that reaches into the bore (clamp screws, buttons, retention screw, threads). Section it with `scripts/sections.py`.
-- **Components:** exact versions and real sizes. If the user has no models of a part, look in the public library: `scripts/components.py list` shows its measured parts (cells and contacts, blade connectors, boards, speakers, displays, switches, LEDs, motor, USB), and `get <part> ... --to <project>/components` fetches just the ones you name. Use the user's own models first where they have them. List every stand-in model (a V2 board used for a V3.9, a generic switch, a guessed filament diameter) and keep that list visible until the user has measured the real thing. Shop pages often refuse automated reading; ask for a caliper measurement instead of guessing.
+- **Components:** ask which parts are required, which are optional and which the user would like suggestions for. Then write one row per part, with exact version, real size and how it's held, using the table in section 4 of `references/fits-and-hardware.md`. If the user has no models of a part, look in the public library: `scripts/components.py list` shows its measured parts (cells and contacts, blade connectors, boards, speakers, displays, switches, LEDs, motor, USB), and `get <part> ... --to <project>/components` fetches just the ones you name. Use the user's own models first where they have them. List every stand-in model (an older version of the board, a generic switch, a guessed diameter) and keep that list visible until the user has measured the real thing. Shop pages often refuse automated reading; ask for a caliper measurement instead of guessing.
 - **Buttons and display:** where the hilt's controls sit, their travel, and where a window would show.
 - **Materials and printer:** nylon type, brass plated or not, which service. Ask for its limits if its page can't be read.
-- **Wire:** gauges and insulation. Unless told otherwise: 22 AWG for battery to board and board to blade connector, 28-32 AWG for the rest, all PTFE.
+- **Wire:** gauges and insulation. Ask, or follow the board's documentation. For scale, the reference build used 22 AWG for battery to board and board to blade, 28-32 AWG for the rest, all PTFE.
 - **Coordinates:** hilt axis on Z, blade end up, control side on +X. Write down the height of every station.
 
 ## 2. Tell one story
 
-Give each component a role in a single fictional machine, in order from pommel to blade: for example resonator, fuel cell, feed rails, regulator, spun-crystal reactor, plasma gate, emitter crown. The story decides what connects to what, which is what stops the detail looking random. Send the user a short table of station, real part, fictional role and material before modelling in detail.
+Give each component this build really has a role in a single fictional machine, in order from pommel to blade. The reference build ran resonator (speaker), fuel cell (battery), feed rails (wires and light strips), regulator (soundboard), spun-crystal reactor, plasma gate, emitter crown. The story decides what connects to what, which is what stops the detail looking random. Send the user a short table of station, real part, fictional role and material before modelling in detail.
 
-Then place one bright hero volume (usually the crystal chamber), and arrange calm plates and dense mechanical zones around it. See `references/design-language.md`.
+Then place one bright hero volume and arrange calm plates and dense mechanical zones around it. A crystal chamber is the usual hero, but a build without one can use a lit core, an exposed board or the cell behind a window. See `references/design-language.md`.
 
 ## 3. Lay out the insides before the outsides
 
-1. Fix the big parts: speaker, cell, board, motor and crystal, blade connector.
+1. Place the parts that have least choice first: whatever must meet the blade, the hilt's buttons, a port or a window, then the biggest ones (usually cell, board, speaker, and a crystal and motor if there are any).
 2. Decide how each one is held and in which order it goes in. Do the assembly review now, not at the end. In the reference build, leaving it late turned up a crystal socket that couldn't pass its own claws, a sleeve that was too long to insert, magnet pockets trapped behind the frame, and a door that couldn't unhook.
 3. Reserve wire channels as wide as the structure allows, with a route to every component including each light. Once a channel exists, never make it smaller; compare with `wire_room.py --before`.
 4. Decide what stops the chassis turning and sliding in the hilt. In a round bore, usually only a screw does. A guide track that lets the chassis slide out with the screw left in is worth building in from the start.
@@ -80,7 +82,7 @@ Copy the example config to the project, replace the names, and export all parts 
 | What stops it turning and sliding? | `hilt_fit.py --twist` | a part you chose, at an angle you accept |
 | Room for the wires? | `wire_room.py` | every run holds its bundle with slack; nothing lost since last time |
 | Can every part be fitted, in order? | `insertion.py`, `hinge.py` | each step clear, or blocked for a stated reason; one impossible step that does block |
-| Does the rotor clear? | `rotor_sweep.py` | 0.5 mm or more |
+| Does anything that spins clear? | `rotor_sweep.py` | 0.5 mm or more |
 | Is this detail right? | `sections.py` | you looked |
 
 A clash check alone isn't enough: parts that touch with zero gap pass it and still won't go together. Any check that can pass by accident needs a case that must fail. `hilt_fit.py` has one built in. The scripts exit with an error code when something is wrong, except that thin walls only get listed, because they need a look.

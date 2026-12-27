@@ -1,5 +1,5 @@
 {
-  "_about": "Worked example: a 200 mm jet-engine chassis in a 28 mm bore. Pommel at low z, blade at high z, control side +X, door side -X. Copy this file, then replace every name and number.",
+  "_about": "Worked example: a 200 mm jet-engine chassis in a 28 mm bore. Pommel at low z, blade at high z, control side +X, door side -X. Copy this file, replace every name and number, and delete the sections for things your build doesn't have.",
   "meshes": ["meshes/parts", "meshes/bought_and_hilt"],
   "groups": {
     "nylon": ["Frame4", "PixlSeat", "CrystalSocket", "LedCup"],
@@ -16,7 +16,6 @@
   "walls": { "@nylon": 0.6, "@brass": 0.8 },
   "hilt": {
     "insert": "+z",
-    "bore_r": 16,
     "chassis": ["@nylon", "@brass", "@screws", "e_spk", "e_swa", "e_swp", "e_usb"],
     "parts": ["h_*"],
     "removed": ["h_HandwheelBody", "h_FXCap", "h_HWBase"]

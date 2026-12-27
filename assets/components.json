@@ -4,7 +4,7 @@
   "units": "mm; size is the bounding box of the STEP model as drawn, x by y by z",
   "parts": [
     {"file": "STEP/Batteries/KeepPower18350_ProtectedButtonTop.step", "size": [18.7, 18.6, 38.2], "kb": 136, "sha": "eb0c17ba1b61793ca7b1b420c30385bff91af079"},
-    {"file": "STEP/Batteries/KeepPower18650_ProtectedButtonTop.step", "size": [18.7, 18.6, 68.8], "kb": 136, "sha": "91fd4da7223fa96056b6a483fffe245ce787ce40", "note": "the usual cell; protected and longer than a bare 65 mm 18650"},
+    {"file": "STEP/Batteries/KeepPower18650_ProtectedButtonTop.step", "size": [18.7, 18.6, 68.8], "kb": 136, "sha": "91fd4da7223fa96056b6a483fffe245ce787ce40", "note": "protected and longer than a bare 65 mm 18650"},
     {"file": "STEP/Batteries/KeepPower21700_ProtectedButtonTop.step", "size": [21.6, 21.6, 74.5], "kb": 70, "sha": "bfb437f0584d0010e37d9edd536eee4b640441a1"},
     {"file": "STEP/Battery Tabs/18650KeystoneNegContact_Trimmed.step", "size": [5.9, 6.5, 13.0], "kb": 45, "sha": "bae830d6cc4b3b47ad20cb5123cd81ace04b07f3", "note": "Keystone 1010-1 / 1016-1 with the bottom tab removed; slides into a slot. Model is as drawn, not squeezed by the cell"},
     {"file": "STEP/Battery Tabs/18650KeystonePosContact_Trimmed.step", "size": [1.05, 6.45, 13.0], "kb": 37, "sha": "aab641940188ccc35d2ba516ab7d78d29fd1a4e6", "note": "Keystone 1010-1 / 1016-1 with the bottom tab removed; slides into a slot"},
@@ -60,7 +60,7 @@
     {"file": "STEP/Soundboards/GoldenHarvest_v3.step", "size": [28.6, 18.6, 3.59], "kb": 2095, "sha": "176d4a5c50e6a949d046f75889e10219481b0342"},
     {"file": "STEP/Soundboards/Proffieboard_v2.2.step", "size": [17.78, 5.9, 36.82], "kb": 1855, "sha": "c536a32c7a5e9fd7c7f7b4f6152e89a8743f123a", "note": "V2.2 with its micro USB socket on the board. A stand-in for a V3.9: measure that board's outline, thickness and USB socket"},
     {"file": "STEP/Speakers/28mmPremiumSpeaker_Flat.step", "size": [28, 28, 4.0], "kb": 1136, "sha": "3488904522992d0b373389222a6d69807e8482ed"},
-    {"file": "STEP/Speakers/Aiyima-28mm-Bass-Speaker.step", "size": [27.86, 27.86, 11.76], "kb": 126, "sha": "4603e0979daca3602f071d5a5900dc9212c1abd1", "note": "the two solder tabs are live: turn them to the sides of the cell and keep metal away"},
+    {"file": "STEP/Speakers/Aiyima-28mm-Bass-Speaker.step", "size": [27.86, 27.86, 11.76], "kb": 126, "sha": "4603e0979daca3602f071d5a5900dc9212c1abd1", "note": "the two solder tabs are live: turn them toward free space and keep metal away"},
     {"file": "STEP/Speakers/CCSabers 24mm Speaker.step", "size": [23.95, 24.0, 11.6], "kb": 172, "sha": "ccbe4d6945fa6f1b233edd99464941d0b3121b28"},
     {"file": "STEP/Speakers/KR_22mmVeco.step", "size": [22, 22, 9.05], "kb": 81, "sha": "99d53f4e8de462b98d0440e01bf0813c0c407088"},
     {"file": "STEP/Speakers/KR_25mmVeco.step", "size": [25.0, 25.0, 9], "kb": 167, "sha": "5aa60fb1d396af1c480b142209aec13bcabd4cfb"},

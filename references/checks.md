@@ -5,7 +5,7 @@
 0. Run `parts.py <mesh folder>` and read the table: units, height, largest radius, closed. Compare repeated parts with each other. A coil 0.4 mm off its three siblings shows here before any check is set up.
 1. Make a mesh folder and export every printed part, screw, magnet and bought component as `<name>.stl`, all in assembly coordinates (mm, hilt axis on Z). `sc_build.py` writes the printed ones.
 2. Export the hilt's parts one file each, with a shared prefix such as `h_`. Leave out anything that isn't there when the chassis goes in, or list it under `removed`.
-3. Copy `assets/example-chassis.json` beside them and replace the names and numbers. Delete sections you don't need.
+3. Copy `assets/example-chassis.json` beside them and replace the names and numbers. Delete the sections for things this build doesn't have, such as `rotor` when nothing spins; each script reads only its own section.
 
 A name can be a part, a prefix ending in `*`, or `@group`. A name that matches nothing stops the run, so a renamed part can't be skipped silently. In PowerShell put quotes round every `'@group'` on a command line: without them the shell drops it with no error, and the parts are simply missing from the picture. After every rebuild, export again before checking: old meshes give convincing wrong answers.
 
@@ -25,7 +25,7 @@ Meshes on two different origins are the usual reason for a strange result. Run `
 |---|---|---|
 | `meshes`, `groups` | all | folders and named sets |
 | `walls` | `walls.py` | minimum thickness per part or group |
-| `hilt` | `hilt_fit.py` | `chassis`, `parts`, `removed`, `insert` (`+z` or `-z`), `bore_r` |
+| `hilt` | `hilt_fit.py` | `chassis`, `parts`, `removed`, `insert` (`+z` or `-z`) |
 | `wires` | `wire_room.py` | `parts` that take up space, `sizes`, `runs` with `z`, `box`, `r` |
 | `assembly` | `insertion.py` | build steps in order |
 | `hinges` | `hinge.py` | panels that hook in and swing |

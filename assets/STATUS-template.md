@@ -17,6 +17,11 @@ Updated <date>, revision <n>. Keep this under a page; replace old lines instead 
 - Story, pommel to blade: <one line>
 - <anything the user has ruled on that must not be reopened>
 
+## Components
+| Part and version | Size | Held by | Pushed / reached | Live or hot | In and out |
+|---|---|---|---|---|---|
+| <part> | <mm> | <printed part> | <loads, access> | <pads, tabs> | <way in, what comes off first> |
+
 ## Stand-ins to measure
 - <component>: modelled as <what>, real part is <what>
 

@@ -3,8 +3,8 @@ wire_room.py <chassis.json> [--before <folder of earlier STLs>] [--step 1]
 
 chassis.json "wires":
   "parts":  everything that takes up space along the runs (printed parts, cell, board, switches, motor, contacts...)
-  "sizes":  outside diameters to pack (default 1.3 for 22 AWG PTFE, 0.9 for 28-32 AWG PTFE)
-  "runs":   {"name": {"z": [from, to], "box": [x0, x1, y0, y1], "r": largest radius}}
+  "sizes":  outside diameters of this build's wires, insulation included (default 1.3 and 0.9: 22 AWG and 28-32 AWG in PTFE)
+  "runs":   {"name": {"z": [from, to], "box": [x0, x1, y0, y1], "r": how far from the axis wires may go}}
 With --before, parts found in that folder replace today's, and every station that lost more than 0.3 mm2 is listed."""
 import argparse
 import sys
@@ -26,7 +26,10 @@ def init(path, before):
     cfg = Config(path)
     w = cfg["wires"]
     RUNS, SIZES = w["runs"], w.get("sizes", [1.3, 0.9])
-    XS = grid(max(r.get("r", 14) for r in RUNS.values()) + .5)
+    for n, r in RUNS.items():
+        if not r.get("r"):
+            raise SystemExit(f"wire run \"{n}\" needs \"r\", how far from the axis its wires may go: the bore radius less a little clearance")
+    XS = grid(max(r["r"] for r in RUNS.values()) + .5)
     names = cfg.names(w["parts"])
     SETS = [[cfg.tris(n) for n in names]]
     if before:
@@ -55,7 +58,7 @@ def station(z):
         free = ~occupied(T, z, XS)
         for n, r in todo.items():
             a, b, c, d = r["box"]
-            w = free & (np.hypot(X, Y) < r.get("r", 14))
+            w = free & (np.hypot(X, Y) < r["r"])
             sub = w[np.ix_((XS > a) & (XS < b), (XS > c) & (XS < d))]
             area = float(sub.sum()) * H * H
             out[n, k] = (area, 2 * H * float(distance_transform_edt(np.pad(sub, 1)).max()), [pack(sub, s) for s in SIZES]) if k == 0 else (area,)
@@ -79,7 +82,7 @@ def main():
         print(f"{n}: tightest at z {t[0]:.0f}, {t[1]:.1f} mm2, round bundle {t[2]:.1f} mm")
         for i, s in enumerate(SIZES):
             c = [q[3][i] for q in v]
-            print(f"   {s} mm wires: {min(c)} at the tightest station, {int(np.median(c))} typical")
+            print(f"   {s} mm wires: {min(c)} at the tightest station, {int(np.median(c))} typical" + (" (counting stops at 60)" if max(c) >= 60 else ""))
         if a.before:
             less = [f"z {q[0]:.0f}: {q[4]:.1f} -> {q[1]:.1f}" for q in v if q[1] < q[4] - .3]
             lost |= bool(less)

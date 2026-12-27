@@ -19,12 +19,12 @@ Write it only once the design has settled, and give it a revision number that ma
 6. Steps. One action each, with a picture of the parts as they are at that step and one line on how to tell it's right.
 7. Bench test, placed before anything covers the wiring.
 8. Fitting into the hilt, and taking it out.
-9. Later: changing the cell, crystal, card or a light, and what has to come off.
+9. Later: changing each part that wears out or gets swapped (cell, card, lights, crystal), and what has to come off.
 10. What was checked in CAD and what wasn't.
 
-**A build order that worked:** inserts, frame magnets, panel magnets, battery contacts with leads, front motor sleeve and washer, motor, light ring, strips and filaments, USB and display and switches, speaker guard then speaker, blade wires, solder and fit the board, crystal in socket, rotor, cage, tubes and coils, nozzle and its LED, blade connector, crown, **bench test**, brass sides, control panel, cell, cell guard, board cover, into the hilt. Derive the real order from `insertion.py`, not from this list.
+**A build order that worked for the reference build's parts:** inserts, frame magnets, panel magnets, battery contacts with leads, front motor sleeve and washer, motor, light ring, strips and filaments, USB and display and switches, speaker guard then speaker, blade wires, solder and fit the board, crystal in socket, rotor, cage, tubes and coils, nozzle and its LED, blade connector, crown, **bench test**, brass sides, control panel, cell, cell guard, board cover, into the hilt. Derive yours from this build's parts and `insertion.py`, not from this list.
 
-**Bench test:** no short between the contacts, from each contact to every metal part, or from each speaker tab to metal. Power from a current-limited supply. Try every light, both switches, the display, sound, charging and card access. Run the motor for a minute and listen.
+**Bench test:** no short between the contacts, from each contact to every metal part, or from each speaker tab to metal. Power from a current-limited supply. Then try everything this build has: each light and switch, sound, display, charging, card access. Run any motor for a minute and listen.
 
 **Making the PDF:** write HTML with print CSS, then headless Edge or Chrome with `--print-to-pdf`. Turn the pages into pictures with `pdf_pages.ps1` and look at every one: cropped labels, a step split from its picture, and pictures showing parts not yet fitted are the usual faults.
 

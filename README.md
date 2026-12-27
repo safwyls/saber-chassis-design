@@ -1,8 +1,8 @@
 # saber-chassis-design
 
-A skill for Claude that helps design, check and document high-end lightsaber electronics chassis: an SLS nylon sled dressed in lost-wax brass, holding a Proffieboard, 18650 cell, speaker, crystal chamber, display and blade connector.
+A skill for Claude that helps design, check and document high-end lightsaber electronics chassis: an SLS nylon sled dressed in lost-wax brass, built around whichever soundboard, battery, speaker, blade connector and extras you choose.
 
-It comes from one complete chassis build and several rounds of review by its maker. It covers the whole job, from measuring a hilt to ordering prints, and includes scripts that check the design against the real hilt.
+It comes from one complete chassis build and several rounds of review by its maker. That build's parts appear as worked examples; nothing in the skill depends on them. It covers the whole job, from measuring a hilt to ordering prints, and includes scripts that check the design against the real hilt.
 
 > **Not yet proven in print.** The clearances and fits were checked in CAD, but no printed chassis has confirmed them yet. Print a full set in cheap nylon and test it in your hilt before paying for brass.
 
@@ -81,7 +81,7 @@ These work on STL files from any CAD program:
 | `hilt_fit.py` | Does the chassis fit the hilt, slide in, and stay put? |
 | `insertion.py`, `hinge.py` | Can every part be fitted, in order? |
 | `wire_room.py` | Is there room for the wires, and did the last change take any away? |
-| `rotor_sweep.py` | Does the spinning crystal clear everything around it? |
+| `rotor_sweep.py` | Does a spinning crystal or other rotor clear everything around it? |
 | `sections.py` | What does this spot look like in cross-section? |
 
 The others need more software:

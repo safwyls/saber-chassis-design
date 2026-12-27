@@ -6,7 +6,7 @@ chassis.json "hilt":
   "parts":    the hilt's own parts
   "removed":  hilt parts taken off or backed out before the chassis goes in (pommel, retention screw...)
   "insert":   "+z" if the chassis moves toward +Z going in, "-z" if the other way
-  "bore_r":   largest radius to look at (default 16)
+  "bore_r":   optional, largest radius to look at; never less than the chassis itself plus 1 mm
 
 Always runs a control: the slide is repeated with the removed parts left on, which should collide. If the control finds nothing,
 do not trust the pass above it: something is misnamed, misplaced or in the wrong units."""
@@ -109,7 +109,10 @@ def main():
     z0, z1 = b[:, 0, 2].min(), b[:, 1, 2].max()
     zs = np.arange(min(z0, hb[:, 0, 2].min()) if up else z0, z1 if up else max(z1, hb[:, 1, 2].max()), a.step)
     print(f"{len(ch)} chassis parts, z {z0:.1f} to {z1:.1f}; {len(hl)} hilt parts, {len(off)} of them removed for the slide; {len(zs)} stations")
-    args = (a.config, q.get("bore_r", 16), ch, hl)
+    widest = max(float(np.hypot(*cfg.mesh(n).vertices[:, :2].T).max()) for n in ch)
+    half = max(q.get("bore_r", 0), widest + 1)  # anything outside this window would be missed, so it must hold the whole chassis
+    print(f"chassis reaches radius {widest:.2f}; looking out to {half:.1f}")
+    args = (a.config, half, ch, hl)
     init(*args)
     with ProcessPoolExecutor(workers(), initializer=init, initargs=args) as ex:
         S = sorted(ex.map(cut, [float(z) for z in zs], chunksize=4), key=lambda s: s[0])

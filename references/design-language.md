@@ -14,7 +14,7 @@ So test every metal part with one question: could this have been turned on a lat
 
 ## Composition
 
-- **One hero.** A single bright, open volume, usually the crystal chamber. Everything else leads toward it.
+- **One hero.** A single bright, open volume that everything else leads toward: a crystal chamber, a lit core, an exposed board, whatever this build has that's worth looking at.
 - **Calm against dense.** Plain polished plate makes the mechanical zones read. Detail spread evenly everywhere turns to noise.
 - **Depth.** At least three layers where there's room: an outer rail or plate, components behind it, light or dark behind those.
 - **Load paths that look real.** Full-length tubes and rails that visibly run between collars and carry them.
@@ -47,7 +47,7 @@ If height is limited by the hilt, cut down into the plate and thicken it from th
 - **No cuts that aren't needed.** If removing a cut-out changes nothing, remove it.
 - **Mirror about the control panel's centreline.** Louvres, slots and grooves on either side should match when the user looks at the panel. If a pattern leans, lean it both ways from the centre.
 - **Fill the whole inset.** A pattern that stops short of its recess looks lost. Square ends in a square recess.
-- **Point the same way.** If chevrons mean flow, they all point at the crystal.
+- **Point the same way.** If chevrons mean flow, they all point at the hero.
 - **Break sharp corners.** About 0.3 mm on brass edges. Round inner corners of windows more.
 - **Blunt the points.** Taper lances and claws, then finish them with a small flat or radius.
 - **Nothing delicate and alone.** Thin crossing bars, spokes and free-standing ribs look weak and break. Thicken them, tie them to a neighbour, or make a closed ring.
