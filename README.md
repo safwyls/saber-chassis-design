@@ -80,3 +80,7 @@ Most of the rest read a `chassis.json` that names your parts and hilt. Copy [`as
 - The numbers in the example config belong to one hilt. Measure yours.
 - Wall limits vary by printer, material and finish. Run your printer's own analysis as well as these scripts.
 - Measure your real boards, switches and screws. CAD models often show a different version.
+
+## License
+
+[MIT](LICENSE)
